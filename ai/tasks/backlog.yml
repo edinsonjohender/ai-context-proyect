@@ -1,0 +1,214 @@
+# Backlog de Tareas - MarketPlace Pro
+# Estados: todo | doing | blocked | done
+# Prioridad: critical | high | medium | low
+
+metadata:
+  last_updated: 2025-01-15
+  sprint: Sprint 14
+  team_velocity: 45 # story points por sprint
+
+tasks:
+  - id: MP-2301
+    desc: Implementar autenticación con JWT y refresh tokens
+    status: doing
+    priority: critical
+    assigned_to: carlos.lopez
+    story_points: 8
+    acceptance_criteria:
+      - JWT con expiración de 15 minutos
+      - Refresh tokens con expiración de 7 días
+      - Endpoint de refresh token
+      - Middleware de validación
+      - Tests unitarios y de integración
+    blockers: []
+    
+  - id: MP-2302
+    desc: Crear componente de búsqueda con autocompletado
+    status: doing
+    priority: high
+    assigned_to: maria.garcia
+    story_points: 5
+    acceptance_criteria:
+      - Debounce de 300ms
+      - Mínimo 3 caracteres para búsqueda
+      - Mostrar últimas 5 búsquedas
+      - Destacar productos populares
+      - Accesible con teclado
+    blockers: []
+    
+  - id: MP-2303
+    desc: Integrar pasarela de pagos Stripe
+    status: blocked
+    priority: critical
+    assigned_to: juan.perez
+    story_points: 13
+    acceptance_criteria:
+      - Tokenización de tarjetas
+      - Soporte para 3D Secure
+      - Webhook para confirmación de pagos
+      - Manejo de errores y reintentos
+      - PCI compliance
+    blockers:
+      - "Esperando credenciales de producción de Stripe"
+      - "Necesita revisión de seguridad"
+      
+  - id: MP-2304
+    desc: Optimizar queries de catálogo de productos
+    status: todo
+    priority: high
+    assigned_to: null
+    story_points: 8
+    acceptance_criteria:
+      - Reducir N+1 queries
+      - Implementar paginación con cursor
+      - Agregar índices faltantes
+      - Cache de resultados frecuentes
+      - Response time < 200ms p95
+    blockers: []
+    
+  - id: MP-2305
+    desc: Implementar sistema de notificaciones en tiempo real
+    status: todo
+    priority: medium
+    assigned_to: null
+    story_points: 13
+    acceptance_criteria:
+      - WebSocket connection con Socket.io
+      - Notificaciones de nuevos pedidos
+      - Notificaciones de cambio de estado
+      - Badge de notificaciones no leídas
+      - Persistencia en base de datos
+    blockers: []
+    
+  - id: MP-2306
+    desc: Agregar filtros avanzados en listado de productos
+    status: done
+    priority: medium
+    assigned_to: ana.martinez
+    story_points: 5
+    acceptance_criteria:
+      - Filtro por rango de precio
+      - Filtro por categorías múltiples
+      - Filtro por rating mínimo
+      - Filtro por disponibilidad
+      - URL shareable con filtros
+    completed_date: 2025-01-14
+    
+  - id: MP-2307
+    desc: Implementar carrito de compras persistente
+    status: done
+    priority: high
+    assigned_to: diego.rodriguez
+    story_points: 8
+    acceptance_criteria:
+      - Sincronización entre dispositivos
+      - Merge de carrito anónimo al login
+      - Expiración después de 30 días
+      - Límite de 50 items
+      - Notificación de cambios de precio
+    completed_date: 2025-01-13
+    
+  - id: MP-2308
+    desc: Crear dashboard de analytics para vendedores
+    status: todo
+    priority: medium
+    assigned_to: null
+    story_points: 21
+    acceptance_criteria:
+      - Gráfico de ventas por período
+      - Top 10 productos más vendidos
+      - Análisis de conversión
+      - Exportar reportes en CSV/Excel
+      - Filtros por fecha personalizables
+    blockers: []
+    
+  - id: MP-2309
+    desc: Implementar sistema de reviews y ratings
+    status: todo
+    priority: medium
+    assigned_to: null
+    story_points: 13
+    acceptance_criteria:
+      - Rating de 1-5 estrellas
+      - Comentarios con máximo 500 caracteres
+      - Fotos opcionales (máx 5)
+      - Verificación de compra
+      - Moderación de contenido
+    blockers: []
+    
+  - id: MP-2310
+    desc: Migrar frontend a React 18 con Suspense
+    status: todo
+    priority: low
+    assigned_to: null
+    story_points: 21
+    acceptance_criteria:
+      - Actualizar todas las dependencias
+      - Implementar Suspense en rutas
+      - Convertir class components
+      - Actualizar tests
+      - Zero breaking changes
+    blockers: []
+
+tech_debt:
+  - id: TD-101
+    desc: Refactorizar servicio de emails para usar templates
+    priority: medium
+    estimated_hours: 16
+    impact: "Reducir duplicación de código en 70%"
+    
+  - id: TD-102
+    desc: Migrar de Express a Fastify en catalog service
+    priority: low
+    estimated_hours: 40
+    impact: "Mejorar performance en 30%"
+    
+  - id: TD-103
+    desc: Implementar connection pooling en todas las DBs
+    priority: high
+    estimated_hours: 8
+    impact: "Reducir latencia de conexión en 50%"
+
+bugs:
+  - id: BUG-501
+    desc: Imagen de producto no se actualiza en cache después de editar
+    severity: medium
+    status: doing
+    assigned_to: luis.sanchez
+    steps_to_reproduce:
+      - Editar producto y cambiar imagen
+      - Volver al listado
+      - La imagen antigua sigue mostrándose
+    expected: "Nueva imagen visible inmediatamente"
+    actual: "Cache muestra imagen antigua por 5 minutos"
+    
+  - id: BUG-502
+    desc: Error 500 al procesar pagos con montos decimales específicos
+    severity: critical
+    status: todo
+    assigned_to: null
+    steps_to_reproduce:
+      - Agregar producto con precio $10.005
+      - Proceder al checkout
+      - Error 500 en procesamiento
+    expected: "Pago procesado correctamente"
+    actual: "Error de redondeo en cálculo de comisión"
+
+upcoming_features:
+  - id: FEAT-001
+    name: Sistema de cupones y descuentos
+    target_sprint: Sprint 16
+    estimated_points: 34
+    dependencies: ["MP-2303"]
+    
+  - id: FEAT-002
+    name: Chat en vivo vendedor-comprador
+    target_sprint: Sprint 18
+    estimated_points: 55
+    dependencies: ["MP-2305"]
+    
+  - id: FEAT-003
+    name: Programa de fidelización
+    target_sprint: Sprint 20
+    estimated_points: 89
+    dependencies: ["FEAT-001", "MP-2308"]

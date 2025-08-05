@@ -1,0 +1,300 @@
+# Herramientas del Proyecto - MarketPlace Pro
+# Configuración y referencia de herramientas de desarrollo
+
+development_tools:
+  ide:
+    primary: VSCode
+    extensions:
+      - ESLint
+      - Prettier
+      - TypeScript Vue Plugin
+      - GitLens
+      - Docker
+      - Thunder Client (API testing)
+      - Error Lens
+      - Todo Tree
+    settings_sync: true
+    
+  version_control:
+    system: Git
+    platform: GitHub
+    flow: GitFlow
+    hooks:
+      pre-commit:
+        - eslint
+        - prettier
+        - type-check
+        - test:unit
+      commit-msg:
+        - commitlint
+    branch_protection:
+      main:
+        - require_pr_reviews: 2
+        - dismiss_stale_reviews: true
+        - require_status_checks: true
+        - include_administrators: false
+
+build_tools:
+  frontend:
+    bundler: Vite
+    package_manager: npm
+    scripts:
+      dev: "vite"
+      build: "tsc && vite build"
+      preview: "vite preview"
+      test: "vitest"
+      test:ui: "vitest --ui"
+      lint: "eslint . --ext ts,tsx --report-unused-disable-directives"
+      type-check: "tsc --noEmit"
+      
+  backend:
+    runtime: Node.js
+    package_manager: npm
+    scripts:
+      dev: "nodemon"
+      build: "tsc"
+      start: "node dist/index.js"
+      test: "jest"
+      test:watch: "jest --watch"
+      lint: "eslint . --ext ts"
+      db:migrate: "typeorm migration:run"
+      db:seed: "ts-node src/seeds"
+
+testing_tools:
+  unit_testing:
+    frontend:
+      framework: Vitest
+      utilities:
+        - "@testing-library/react"
+        - "@testing-library/user-event"
+        - "msw" # Mock Service Worker
+      coverage_tool: c8
+      
+    backend:
+      framework: Jest
+      utilities:
+        - "supertest"
+        - "jest-mock-extended"
+      coverage_tool: jest
+
+  integration_testing:
+    api: Supertest
+    database: TestContainers
+    message_queue: RabbitMQ in Docker
+    
+  e2e_testing:
+    framework: Playwright
+    browsers:
+      - chromium
+      - firefox
+      - webkit
+    config:
+      base_url: "http://localhost:3000"
+      timeout: 30000
+      retry: 2
+      
+  performance_testing:
+    load_testing: k6
+    metrics:
+      - response_time
+      - throughput
+      - error_rate
+      - concurrent_users
+
+ci_cd_tools:
+  pipeline: GitHub Actions
+  stages:
+    - lint
+    - type-check
+    - test
+    - build
+    - security-scan
+    - deploy
+    
+  deployment:
+    platform: AWS
+    services:
+      - ECS (containers)
+      - ECR (registry)
+      - RDS (database)
+      - S3 (storage)
+      - CloudFront (CDN)
+    infrastructure_as_code: Terraform
+    
+  monitoring:
+    apm: DataDog
+    logging: CloudWatch + ELK
+    error_tracking: Sentry
+    uptime: Pingdom
+
+database_tools:
+  orm: TypeORM
+  migrations: TypeORM CLI
+  gui_clients:
+    - TablePlus
+    - pgAdmin
+  backup: AWS RDS automated backups
+  
+development_environment:
+  containerization:
+    tool: Docker
+    orchestration: Docker Compose
+    registry: AWS ECR
+    
+  local_services:
+    database:
+      image: "postgres:14-alpine"
+      port: 5432
+      
+    cache:
+      image: "redis:7-alpine"
+      port: 6379
+      
+    search:
+      image: "elasticsearch:8.11.0"
+      port: 9200
+      
+    message_broker:
+      image: "rabbitmq:3-management"
+      ports:
+        amqp: 5672
+        management: 15672
+
+code_quality_tools:
+  linting:
+    javascript: ESLint
+    typescript: ESLint + @typescript-eslint
+    styles: Stylelint
+    commits: commitlint
+    
+  formatting:
+    tool: Prettier
+    config:
+      printWidth: 80
+      tabWidth: 2
+      singleQuote: true
+      trailingComma: "es5"
+      
+  static_analysis:
+    security: Snyk
+    dependencies: npm audit
+    complexity: plato
+    duplication: jscpd
+    
+  code_review:
+    platform: GitHub PR reviews
+    checklist:
+      - Tests pass
+      - Coverage maintained
+      - No security issues
+      - Performance impact assessed
+      - Documentation updated
+
+documentation_tools:
+  api:
+    specification: OpenAPI 3.0
+    generator: swagger-jsdoc
+    ui: Swagger UI
+    
+  code:
+    format: JSDoc
+    generator: TypeDoc
+    
+  architecture:
+    diagrams: PlantUML
+    tool: draw.io
+    storage: "/docs/diagrams"
+    
+  project:
+    wiki: GitHub Wiki
+    runbooks: Markdown in /docs
+    adr: Markdown in /ai/decisions
+
+debugging_tools:
+  node:
+    inspector: Chrome DevTools
+    debugger: VSCode debugger
+    profiler: clinic.js
+    
+  react:
+    devtools: React Developer Tools
+    profiler: React Profiler
+    
+  network:
+    proxy: Charles Proxy
+    api_client: Thunder Client
+    
+  database:
+    query_analyzer: EXPLAIN ANALYZE
+    slow_query_log: enabled
+    profiler: pg_stat_statements
+
+security_tools:
+  scanning:
+    dependencies: Snyk
+    code: SonarQube
+    containers: Trivy
+    secrets: git-secrets
+    
+  testing:
+    penetration: OWASP ZAP
+    vulnerability: Burp Suite Community
+    
+  monitoring:
+    waf: AWS WAF
+    ids: CloudWatch Anomaly Detector
+
+collaboration_tools:
+  communication:
+    chat: Slack
+    video: Google Meet
+    async: GitHub Discussions
+    
+  project_management:
+    board: Jira
+    roadmap: ProductPlan
+    documentation: Confluence
+    
+  design:
+    mockups: Figma
+    prototypes: Figma
+    handoff: Figma Dev Mode
+
+productivity_scripts:
+  setup:
+    name: "setup.sh"
+    description: "Configura el ambiente de desarrollo"
+    location: "/scripts/setup.sh"
+    
+  seed_data:
+    name: "seed-dev.ts"
+    description: "Carga datos de prueba"
+    command: "npm run db:seed"
+    
+  clean:
+    name: "clean.sh"
+    description: "Limpia artifacts y caches"
+    command: "npm run clean"
+    
+  analyze:
+    name: "analyze.ts"
+    description: "Analiza calidad del código"
+    commands:
+      all: "npm run analyze:all"
+      complexity: "npm run analyze:complexity"
+      duplication: "npm run analyze:duplication"
+      dependencies: "npm run analyze:deps"
+
+ai_assisted_development:
+  code_completion: GitHub Copilot
+  code_review: CodeRabbit
+  documentation: Claude Code
+  refactoring: Claude Code
+  test_generation: Claude Code
+  
+  prompts_location: "/ai/prompts/"
+  context_files:
+    - "/ai/manifest.yml"
+    - "/ai/purpose.md"
+    - "/ai/architecture.md"
+    - "/ai/coding_guidelines.md"

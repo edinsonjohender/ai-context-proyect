@@ -1,0 +1,135 @@
+# Glosario de Términos - MarketPlace Pro
+# Definiciones clave del dominio y términos técnicos
+
+domain_terms:
+  marketplace:
+    definition: Plataforma digital que conecta vendedores y compradores
+    context: Nuestro modelo de negocio principal
+    
+  vendor:
+    definition: Usuario que vende productos en la plataforma
+    aliases: ["seller", "merchant", "vendedor"]
+    
+  buyer:
+    definition: Usuario que compra productos en la plataforma
+    aliases: ["customer", "shopper", "comprador"]
+    
+  product:
+    definition: Artículo listado para venta por un vendor
+    attributes: ["SKU", "price", "inventory", "category"]
+    
+  listing:
+    definition: Publicación de un producto con toda su información
+    states: ["draft", "active", "paused", "sold_out"]
+    
+  order:
+    definition: Transacción de compra de uno o más productos
+    states: ["pending", "processing", "shipped", "delivered", "cancelled"]
+    
+  cart:
+    definition: Colección temporal de productos seleccionados para compra
+    persistence: "30 días para usuarios autenticados, sesión para anónimos"
+    
+  checkout:
+    definition: Proceso de finalización de compra
+    steps: ["shipping", "payment", "review", "confirmation"]
+    
+  commission:
+    definition: Porcentaje que la plataforma cobra por transacción
+    default: "8% del total de venta"
+    
+  review:
+    definition: Evaluación de producto o vendedor por un comprador
+    components: ["rating (1-5)", "comment", "images"]
+    
+  dispute:
+    definition: Conflicto entre comprador y vendedor que requiere mediación
+    types: ["product_not_received", "not_as_described", "damaged", "refund"]
+
+technical_terms:
+  api_gateway:
+    definition: Punto de entrada único para todas las requests del cliente
+    implementation: "Kong Gateway"
+    
+  microservice:
+    definition: Servicio independiente con responsabilidad específica
+    current_services: ["auth", "catalog", "orders", "payments", "notifications"]
+    
+  event_sourcing:
+    definition: Patrón donde cambios de estado se almacenan como eventos
+    usage: "Sistema de pedidos y auditoría"
+    
+  cqrs:
+    definition: Command Query Responsibility Segregation
+    usage: "Separación de lecturas y escrituras en catálogo"
+    
+  redis_cache:
+    definition: Cache en memoria para datos frecuentemente accedidos
+    ttl_defaults:
+      products: "5 minutos"
+      user_sessions: "30 minutos"
+      search_results: "2 minutos"
+      
+  jwt:
+    definition: JSON Web Token para autenticación
+    expiration: "access: 15min, refresh: 7 días"
+    
+  webhook:
+    definition: Notificación HTTP enviada a URL externa
+    events: ["order.created", "payment.completed", "product.updated"]
+    
+  rate_limiting:
+    definition: Control de frecuencia de requests por usuario/IP
+    limits:
+      anonymous: "100 req/min"
+      authenticated: "1000 req/min"
+      vendor_api: "5000 req/min"
+      
+  sla:
+    definition: Service Level Agreement - garantías de servicio
+    targets:
+      uptime: "99.9%"
+      response_time_p95: "200ms"
+      error_rate: "< 0.1%"
+
+business_metrics:
+  gmv:
+    definition: Gross Merchandise Value - valor total de transacciones
+    calculation: "suma de todos los pedidos completados"
+    
+  conversion_rate:
+    definition: Porcentaje de visitantes que realizan compra
+    calculation: "(pedidos / visitantes únicos) * 100"
+    
+  aov:
+    definition: Average Order Value - valor promedio de pedido
+    calculation: "GMV / número de pedidos"
+    
+  churn_rate:
+    definition: Tasa de abandono de usuarios activos
+    calculation: "(usuarios perdidos / usuarios totales) * 100"
+    
+  ltv:
+    definition: Lifetime Value - valor de cliente en su ciclo de vida
+    calculation: "AOV * frecuencia de compra * duración promedio"
+
+development_conventions:
+  dto:
+    definition: Data Transfer Object
+    usage: "Objetos para transferir datos entre capas"
+    
+  repository_pattern:
+    definition: Abstracción de acceso a datos
+    implementation: "TypeORM repositories"
+    
+  middleware:
+    definition: Función que procesa request/response
+    examples: ["auth", "logging", "rate_limit", "cors"]
+    
+  migration:
+    definition: Script versionado de cambios en base de datos
+    tool: "TypeORM migrations"
+    
+  seed_data:
+    definition: Datos de prueba para desarrollo
+    command: "npm run seed"

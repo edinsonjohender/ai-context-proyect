@@ -1,0 +1,67 @@
+# AI Context Manifest
+# Este archivo define la prioridad de lectura de archivos para herramientas AI
+# Formato: path - description - priority (1-10, donde 1 es máxima prioridad)
+
+metadata:
+  version: 1.0.0
+  project: MarketPlace Pro
+  last_updated: 2025-01-15
+
+files:
+  - path: purpose.md
+    description: Propósito y alcance del proyecto
+    priority: 1
+    
+  - path: architecture.md
+    description: Arquitectura del sistema y decisiones técnicas clave
+    priority: 2
+    
+  - path: requirements.yml
+    description: Requisitos funcionales y no funcionales
+    priority: 3
+    
+  - path: constraints.md
+    description: Limitaciones técnicas y dependencias
+    priority: 4
+    
+  - path: coding_guidelines.md
+    description: Estándares de código y convenciones
+    priority: 5
+    
+  - path: test_strategy.md
+    description: Estrategia de testing y criterios de aceptación
+    priority: 6
+    
+  - path: glossary.yml
+    description: Términos del dominio y definiciones
+    priority: 7
+    
+  - path: tasks/backlog.yml
+    description: Estado actual de tareas y prioridades
+    priority: 8
+    
+  - path: decisions/
+    description: Registro de decisiones arquitectónicas
+    priority: 9
+    
+  - path: prompts/system.md
+    description: Prompt base del sistema
+    priority: 10
+
+# Patrones de archivos a incluir automáticamente
+include_patterns:
+  - "*.config.js"
+  - "*.config.ts"
+  - "package.json"
+  - "tsconfig.json"
+  - ".env.example"
+  - "docker-compose.yml"
+
+# Patrones de archivos a excluir
+exclude_patterns:
+  - "node_modules/**"
+  - "dist/**"
+  - "build/**"
+  - "*.log"
+  - ".git/**"
+  - "coverage/**"
